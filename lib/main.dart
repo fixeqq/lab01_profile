@@ -35,7 +35,7 @@ class GradePage extends StatelessWidget {
 
   static const double breakpoint = 600;
 
-  @override
+    @override
   Widget build(BuildContext context) {
     final avg = average(items);
     return Scaffold(
@@ -47,7 +47,20 @@ class GradePage extends StatelessWidget {
           children: [
             Text('Average: ${avg.toStringAsFixed(1)} · ${gradeFor(avg)}'),
             const SizedBox(height: 16),
-            for (final s in items) ResultCard(student: s),
+            Expanded(
+              child: LayoutBuilder(builder: (context, box) {
+                final cards = [
+                  for (final s in items) ResultCard(student: s),
+                ];
+                if (box.maxWidth > breakpoint) {
+                  return Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [for (final c in cards) Expanded(child: c)],
+                  );
+                }
+                return Column(children: cards);
+              }),
+            ),
           ],
         ),
       ),
