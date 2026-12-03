@@ -2,7 +2,7 @@
 
 ชื่อ-สกุล: เตาฟิกส์ ยะยือริ
 รหัสนักศึกษา: 67104000
-ลิงก์ repo: 
+ลิงก์ repo: https://github.com/fixeqq/lab01_profile/tree/lab02_project
 
 ## Q1 · ลำดับเงื่อนไข
 ทำไม if ใน `gradeFor()` ต้องเรียงจาก A ลงมา? ถ้าย้าย `if (score >= 50) return 'D';` ขึ้นเป็นบรรทัดแรก `gradeFor(85)` จะได้อะไร? และทำไมคะแนน 101 ต้อง throw แทนการคืน F?
