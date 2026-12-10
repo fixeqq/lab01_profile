@@ -1,36 +1,36 @@
 # Lab L3 answers
 
-Name: [your name]  
-Student ID: [your student ID]  
+Name: [ใส่ชื่อ-นามสกุล]  
+Student ID: [ใส่รหัสนักศึกษา]  
 Repo link: https://github.com/fixeqq/lab01_profile/tree/Lab03/lab03_register
 
-## Q1 - Requirement to code
+## Q1 · Requirement → code
 
-I chose AC5 (Year must be from 1 to 8). In `lib/validators.dart`, `validateYear` parses the trimmed input with `int.tryParse`, then returns `Must be 1–8` when `year < 1 || year > 8`. The unit test `AC5: 0 and 9 are rejected, 1 and 8 are OK` checks the boundary values. If the requirement changed to exactly 8 digits for Student ID, I would change the length condition in `validateStudentId` to reject whenever `text.length != 8`.
+เลือก AC5: Year ต้องอยู่ระหว่าง 1 ถึง 8 ใน `lib/validators.dart` ฟังก์ชัน `validateYear` แปลงค่าด้วย `int.tryParse` แล้วคืน `Must be 1–8` เมื่อ `year < 1 || year > 8` ทดสอบด้วย `AC5: 0 and 9 are rejected, 1 and 8 are OK` ถ้ากำหนดให้ Student ID ต้องยาว 8 หลักพอดี ให้แก้เงื่อนไขความยาวใน `validateStudentId` เป็น `text.length != 8`.
 
-## Q2 - Event flow
+## Q2 · Event flow
 
-Tapping Register calls `_register`. It calls `_formKey.currentState!.validate()`, which invokes all four validators. If any field is invalid, it returns and the form displays the error messages. If all fields are valid, it trims Name and Student ID, increments `_count` inside `setState`, shows the SnackBar, then clears all four controllers. `_count` is part of the widget state, so `setState` tells Flutter to rebuild the counter text. Showing a SnackBar is a one-off UI effect through `ScaffoldMessenger`; it does not change the widget state.
+กด Register แล้ว `_register()` เรียก `validate()` ก่อน ถ้าช่องใดไม่ผ่าน ฟอร์มแสดง error และหยุดทำงาน ถ้าผ่าน โค้ด trim ชื่อกับรหัส เพิ่ม `_count` ใน `setState`, แสดง SnackBar แล้วล้างช่องกรอก `setState` สั่ง Flutter วาดตัวนับใหม่ ส่วน SnackBar เป็นการแสดงข้อความผ่าน `ScaffoldMessenger` จึงไม่ต้องแก้ state.
 
-## Q3 - Check order and boundaries
+## Q3 · Check order and boundaries
 
-`validateStudentId` checks empty input first so an empty value gets the specific `Required` message. It checks digits next so a value containing letters gets `Digits only`, even if its length is also wrong. It checks length last because only a digit-only value can be meaningfully checked against the 7–10 digit requirement.
+ตรวจ Student ID ตามลำดับนี้: ว่างก่อนเพื่อแสดง `Required`; ตรวจตัวเลขเพื่อให้ค่าที่มีตัวอักษรแสดง `Digits only`; จากนั้นจึงตรวจความยาว 7–10 หลัก
 
-For Year I tested 0 and 1 because they are just outside and at the lower boundary; I also tested 8 and 9 for the upper boundary and just outside it. For Student ID I tested 6 and 7 digits at the lower boundary, and 10 and 11 digits at the upper boundary. A value containing a letter (`66a2345`) checks that the digits-only rule is applied before length.
+ทดสอบ Year ที่ 0 และ 1 (ต่ำกว่าขอบกับขอบล่าง) รวมถึง 8 และ 9 (ขอบบนกับเกินขอบ) ส่วน Student ID ทดสอบ 6 กับ 7 หลัก และ 10 กับ 11 หลัก เพื่อครอบคลุมค่าต่ำกว่าขอบและค่าที่ขอบทั้งสองด้าน นอกจากนี้ `66a2345` ใช้ตรวจว่าระบบแจ้งตัวอักษรก่อนตรวจความยาว.
 
-## AC1-AC6 test results
+## ผลทดสอบ AC1–AC6
 
-Run `flutter test` and replace each `[fill after running]` with the observed result. Do not report a test as passed unless you ran it.
+รัน `flutter test` แล้วได้ `All tests passed!` ตารางนี้สรุปผลจากชุดทดสอบ:
 
 | AC | Input/action | Expected | Actual |
 |---|---|---|---|
-| AC1 | All fields empty; tap Register | Four `Required` errors, no SnackBar, count 0 | [fill after running] |
-| AC2 | Name `  Nok  `; other fields valid | SnackBar `Registered: Nok (6612345)` | [fill after running] |
-| AC3 | ID `66a2345`, then `661234` | `Digits only`, then `Must be 7–10 digits` | [fill after running] |
-| AC4 | Email `nok@mail` | `Invalid email` | [fill after running] |
-| AC5 | Year 0, 9, 1, and 8 | 0/9 rejected; 1/8 accepted | [fill after running] |
-| AC6 | All fields valid; tap Register | SnackBar, fields cleared, count 1 | [fill after running] |
+| AC1 | เว้นทุกช่องแล้วกด Register | `Required` 4 ช่อง, ไม่มี SnackBar, count 0 | ผ่าน |
+| AC2 | Name เป็น `  Nok  ` และช่องอื่นถูกต้อง | SnackBar `Registered: Nok (6612345)` | ผ่าน |
+| AC3 | ID เป็น `66a2345` แล้ว `661234` | `Digits only` แล้ว `Must be 7–10 digits` | ผ่าน |
+| AC4 | Email เป็น `nok@mail` | `Invalid email` | ผ่าน |
+| AC5 | Year เป็น 0, 9, 1 และ 8 | 0/9 ไม่ผ่าน; 1/8 ผ่าน | ผ่าน |
+| AC6 | กรอกทุกช่องถูกต้องแล้วกด Register | แสดง SnackBar, ล้างช่อง, count 1 | ผ่าน |
 
-## AI use
+## การใช้ AI
 
-AI was used to explain the assignment and help draft/implement the validator and form code. I reviewed and tested the result myself. [Edit this statement to accurately describe your AI use.]
+ใช้ AI ช่วยอธิบายโจทย์และช่วยเขียน validator กับฟอร์ม จากนั้นรัน `flutter test` ซึ่งผ่านครบทุก test.
